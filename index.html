@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Balance Waiter – Porta il vassoio!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <div id="hud">
+      <div id="timer">00:00.0</div>
+      <div id="status">Cucina → Tavolo</div>
+      <div id="items-left">Oggetti: 4</div>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <h1>🍽️ Balance Waiter</h1>
+        <p class="subtitle">Porta il vassoio senza far cadere nulla!</p>
+
+        <div class="instructions">
+          <p><strong>Mobile (iPhone/iPad):</strong><br>
+          Inclina il dispositivo per bilanciare il vassoio.</p>
+          <p><strong>Desktop:</strong><br>
+          Muovi il mouse per simulare l’inclinazione.</p>
+          <p>Completa il percorso <em>Cucina → Tavolo → Cucina</em><br>
+          nel minor tempo possibile.</p>
+        </div>
+
+        <button id="btn-start" class="btn">Inizia Partita</button>
+        <button id="btn-permission" class="btn secondary" style="display:none;">
+          Consenti Inclinazione
+        </button>
+
+        <p id="best-time" class="best"></p>
+      </div>
+    </div>
+
+    <div id="game-over" class="overlay hidden">
+      <div class="panel">
+        <h2 id="result-title">Missione completata!</h2>
+        <p id="result-time"></p>
+        <p id="result-message"></p>
+        <button id="btn-retry" class="btn">Riprova</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <script src="game.js"></script>
+</body>
+</html>

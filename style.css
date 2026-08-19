@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a1a2e;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  touch-action: none;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #16213e;
+}
+
+#ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  color: #00ffcc;
+}
+
+#status {
+  color: #ffd700;
+}
+
+#items-left {
+  color: #ff6b6b;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 30, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  padding: 20px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.panel {
+  background: #1f2a44;
+  border-radius: 20px;
+  padding: 28px 24px;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+  color: #fff;
+}
+
+h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #a0aec0;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
+.instructions {
+  text-align: left;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e0;
+}
+
+.instructions p {
+  margin-bottom: 10px;
+}
+
+.instructions p:last-child {
+  margin-bottom: 0;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00c9a7, #00a8e8);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+  margin-bottom: 10px;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn.secondary {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.best {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #a0aec0;
+}
+
+#result-time {
+  font-size: 32px;
+  font-weight: 700;
+  color: #00ffcc;
+  margin: 8px 0 12px;
+}
+
+#result-message {
+  color: #a0aec0;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
