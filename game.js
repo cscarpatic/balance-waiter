@@ -80,17 +80,17 @@
   // ----------------------------------------------------------
   function handleOrientation(e) {
     // beta: front-back (-180…180), gamma: left-right (-90…90)
-    // We normalize roughly to -1…1 with a soft dead-zone
-    let gx = (e.gamma || 0) / 35;   // left-right
-    let gy = ((e.beta || 90) - 90) / 35; // front-back (neutral around 90°)
+    // Improved calibration + higher sensitivity for both axes
+    let gx = (e.gamma || 0) / 28;                // left-right (more sensitive)
+    let gy = ((e.beta || 45) - 45) / 28;         // front-back (neutral ~45° when held normally)
 
     // Clamp
-    gx = Math.max(-1.4, Math.min(1.4, gx));
-    gy = Math.max(-1.4, Math.min(1.4, gy));
+    gx = Math.max(-1.6, Math.min(1.6, gx));
+    gy = Math.max(-1.6, Math.min(1.6, gy));
 
-    // Dead zone
-    if (Math.abs(gx) < 0.08) gx = 0;
-    if (Math.abs(gy) < 0.08) gy = 0;
+    // Smaller dead zone → more responsive
+    if (Math.abs(gx) < 0.06) gx = 0;
+    if (Math.abs(gy) < 0.06) gy = 0;
 
     tiltX = gx;
     tiltY = gy;
@@ -133,18 +133,18 @@
 
   btnPermission.addEventListener('click', requestOrientationPermission);
 
-  // Desktop mouse tilt simulation
+  // Desktop mouse tilt simulation (both axes)
   canvas.addEventListener('mousemove', (e) => {
     if (hasOrientation) return; // prefer real sensor
     const rect = canvas.getBoundingClientRect();
     mouseX = (e.clientX - rect.left) / rect.width;
     mouseY = (e.clientY - rect.top) / rect.height;
-    // Map center = neutral, edges = max tilt
-    tiltX = (mouseX - 0.5) * 2.2;
-    tiltY = (mouseY - 0.5) * 2.2;
+    // Map center = neutral, edges = max tilt (both axes)
+    tiltX = (mouseX - 0.5) * 2.4;
+    tiltY = (mouseY - 0.5) * 2.4;
   });
 
-  // Touch: also allow slight tilt simulation on touch devices without sensor
+  // Touch: also allow tilt simulation on touch devices without sensor
   canvas.addEventListener('touchmove', (e) => {
     if (hasOrientation) return;
     e.preventDefault();
@@ -152,8 +152,8 @@
     const rect = canvas.getBoundingClientRect();
     mouseX = (t.clientX - rect.left) / rect.width;
     mouseY = (t.clientY - rect.top) / rect.height;
-    tiltX = (mouseX - 0.5) * 2.2;
-    tiltY = (mouseY - 0.5) * 2.2;
+    tiltX = (mouseX - 0.5) * 2.4;
+    tiltY = (mouseY - 0.5) * 2.4;
   }, { passive: false });
 
   // ----------------------------------------------------------
@@ -199,9 +199,9 @@
     const friction = 2.8;
     const bounce = 0.35;
 
-    // Effective gravity from tilt
-    const gx = tiltX * gravity * 0.55;
-    const gy = tiltY * gravity * 0.55;
+    // Effective gravity from tilt (both axes, slightly stronger)
+    const gx = tiltX * gravity * 0.68;
+    const gy = tiltY * gravity * 0.68;
 
     const halfW = TRAY_W / 2 - TRAY_MARGIN;
     const halfH = TRAY_H / 2 - TRAY_MARGIN;
